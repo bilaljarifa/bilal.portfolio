@@ -81,7 +81,7 @@ export default function ProjectGallery({ heading, groups, labels, overview, clas
                       className="group flex h-full w-full cursor-zoom-in flex-col overflow-hidden rounded-xl border border-border bg-cardBg text-left hover:border-orange/60 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
                     >
                       <span className={`block w-full overflow-hidden ${frame}`}>
-                        <img src={item.image} alt="" loading="lazy" decoding="async" className={`h-full w-full ${fit} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]`} />
+                        <img src={item.thumbnail ?? item.image} alt="" loading="lazy" decoding="async" className={`h-full w-full ${fit} motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.04]`} />
                       </span>
                       <span className={`flex w-full flex-1 items-start justify-between gap-2 border-t border-border bg-bg font-medium ${compact ? 'px-2 py-2 text-xs sm:text-sm' : 'px-3 py-2.5 text-sm'}`}>
                         <span>

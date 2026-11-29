@@ -2,6 +2,7 @@ import { ouchenProject } from '../data/ouchenProject';
 import { academicProjects } from '../data/academicProjects';
 import { chatWithMeProject } from '../data/chatWithMeProject';
 import { optiportGallery } from '../data/optiportGallery';
+import { transmanageWalkthrough } from '../data/transmanageGallery';
 import { profileCopy } from '../data/profile';
 import { cvProjects } from '../data/cvProjects';
 
@@ -48,6 +49,7 @@ export default {
       navigationLabel: 'Thèmes de la visite',
       fullImageLabel: 'Ouvrir l’image en taille réelle',
     },
+    transmanageWalkthrough: transmanageWalkthrough('fr'),
     previews: {
       ouchenStorefront: 'Page d’accueil de la boutique',
       ouchenCatalog: 'Catalogue et filtres',

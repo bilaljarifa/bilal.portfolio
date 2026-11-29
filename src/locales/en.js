@@ -2,6 +2,7 @@ import { ouchenProject } from '../data/ouchenProject';
 import { academicProjects } from '../data/academicProjects';
 import { chatWithMeProject } from '../data/chatWithMeProject';
 import { optiportGallery } from '../data/optiportGallery';
+import { transmanageWalkthrough } from '../data/transmanageGallery';
 import { profileCopy } from '../data/profile';
 import { cvProjects } from '../data/cvProjects';
 
@@ -48,6 +49,7 @@ export default {
       navigationLabel: 'Walkthrough topics',
       fullImageLabel: 'Open full-size image',
     },
+    transmanageWalkthrough: transmanageWalkthrough('en'),
     previews: {
       ouchenStorefront: 'Storefront homepage',
       ouchenCatalog: 'Product catalog and filters',

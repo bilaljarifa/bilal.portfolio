@@ -129,7 +129,10 @@ const Work = ({ copy }) => {
   const selectedId = searchParams.get('project');
   const selected = projects.find(({ id }) => id === selectedId) ?? projects[0];
   const { title, brief, briefPoints, demoLabel = copy.viewDemo, sourceLabel = copy.viewSource } = copy.projects[selected.id];
-  const isOptiport = selected.id === 'optiport';
+  const walkthrough = {
+    optiport: { groups: copy.optiportGallery, heading: copy.optiportHeading, overview: copy.optiportOverview },
+    transmanage: copy.transmanageWalkthrough,
+  }[selected.id];
   const projectImages = selected.gallery ?? (selected.cover ? [{ image: selected.cover, caption: 'illustration' }] : []);
   const imageGallery = projectImages.length ? [{
     layout: selected.gallery ? 'screenshots' : 'cover',
@@ -138,8 +141,8 @@ const Work = ({ copy }) => {
       caption: copy.previews[caption],
     })),
   }] : null;
-  const gallery = isOptiport ? copy.optiportGallery : imageGallery;
-  const galleryHeading = isOptiport ? copy.optiportHeading : selected.gallery ? copy.galleryHeading : copy.previewHeading;
+  const gallery = walkthrough?.groups ?? imageGallery;
+  const galleryHeading = walkthrough?.heading ?? (selected.gallery ? copy.galleryHeading : copy.previewHeading);
 
   return (
     <section className="mx-auto grid max-w-7xl items-start gap-7 px-6 pt-28 pb-20 md:px-12 md:pt-36 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[14rem_minmax(0,1fr)]">
@@ -182,7 +185,7 @@ const Work = ({ copy }) => {
             heading={galleryHeading}
             groups={gallery}
             labels={copy}
-            overview={isOptiport ? copy.optiportOverview : undefined}
+            overview={walkthrough?.overview}
           />
         )}
       </article>
