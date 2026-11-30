@@ -1,4 +1,4 @@
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, ChevronDown } from 'lucide-react';
 import { FaGithub } from 'react-icons/fa6';
 import { Link, useSearchParams } from 'react-router-dom';
 import ProjectBrief from '../components/ProjectBrief';
@@ -125,7 +125,7 @@ const ProjectLinks = ({ project, demoLabel, sourceLabel, title }) => (
 );
 
 const Work = ({ copy }) => {
-  const [searchParams] = useSearchParams();
+  const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get('project');
   const selected = projects.find(({ id }) => id === selectedId) ?? projects[0];
   const { title, brief, briefPoints, demoLabel = copy.viewDemo, sourceLabel = copy.viewSource } = copy.projects[selected.id];
@@ -145,13 +145,32 @@ const Work = ({ copy }) => {
   const galleryHeading = walkthrough?.heading ?? (selected.gallery ? copy.galleryHeading : copy.previewHeading);
 
   return (
-    <section className="mx-auto grid max-w-7xl items-start gap-7 px-6 pt-28 pb-20 md:px-12 md:pt-36 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[14rem_minmax(0,1fr)]">
+    <section className="mx-auto grid max-w-7xl grid-cols-[minmax(0,1fr)] items-start gap-6 px-6 pt-28 pb-20 md:px-12 md:pt-36 lg:grid-cols-[12rem_minmax(0,1fr)] lg:gap-10 xl:grid-cols-[14rem_minmax(0,1fr)]">
+      <div className="lg:hidden">
+        <label htmlFor="project-picker" className="mb-2 block font-space text-sm font-bold">
+          {copy.heading}
+        </label>
+        <div className="relative">
+          <select
+            id="project-picker"
+            value={selected.id}
+            onChange={(event) => setSearchParams({ project: event.target.value })}
+            className="min-h-12 w-full cursor-pointer appearance-none truncate rounded-xl border border-border bg-cardBg py-2.5 pr-11 pl-4 text-base font-semibold text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange"
+          >
+            {projects.map(({ id }) => (
+              <option key={id} value={id}>{copy.projects[id].title}</option>
+            ))}
+          </select>
+          <ChevronDown aria-hidden="true" className="pointer-events-none absolute top-1/2 right-4 size-4 -translate-y-1/2 text-orange" />
+        </div>
+      </div>
+
       <nav
         aria-labelledby="project-list-heading"
-        className="rounded-2xl border border-border bg-cardBg p-4 lg:sticky lg:top-28"
+        className="hidden rounded-2xl border border-border bg-cardBg p-4 lg:sticky lg:top-28 lg:block"
       >
         <h2 id="project-list-heading" className="mb-3 px-2 font-space text-lg font-bold">{copy.heading}</h2>
-        <ul role="list" className="flex flex-wrap gap-1.5 lg:flex-col">
+        <ul role="list" className="flex flex-col gap-1.5">
           {projects.map(({ id }) => (
             <li key={id}>
               <Link
