@@ -4,6 +4,7 @@ import { Link, useSearchParams } from 'react-router-dom';
 import ProjectBrief from '../components/ProjectBrief';
 import ProjectGallery from '../components/ProjectGallery';
 import TechnologyStack from '../components/TechnologyStack';
+import { chatWithMeProject } from '../data/chatWithMeProject';
 import { cvProjects } from '../data/cvProjects';
 import { ridgeAndRiverProject } from '../data/ridgeAndRiverProject';
 import studentManagerCover from '../assets/projects/student-manager.jpg';
@@ -48,6 +49,7 @@ const projects = [
   {
     id: 'chatwithme',
     link: 'https://github.com/bilaljarifa/Chat-app-Websites',
+    demo: chatWithMeProject.demo,
     stack: ['React', 'Tailwind CSS', 'Node.js', 'Express', 'MongoDB', 'Socket.IO'],
     gallery: [
       { image: chatDirectMessages, caption: 'chatDirectMessages' },
