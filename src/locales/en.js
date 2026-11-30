@@ -5,6 +5,7 @@ import { optiportGallery } from '../data/optiportGallery';
 import { transmanageWalkthrough } from '../data/transmanageGallery';
 import { profileCopy } from '../data/profile';
 import { cvProjects } from '../data/cvProjects';
+import { ridgeAndRiverProject, ridgeAndRiverWalkthrough } from '../data/ridgeAndRiverProject';
 
 export default {
   title: profileCopy.en.title,
@@ -50,6 +51,7 @@ export default {
       fullImageLabel: 'Open full-size image',
     },
     transmanageWalkthrough: transmanageWalkthrough('en'),
+    ridgeAndRiverWalkthrough: ridgeAndRiverWalkthrough('en'),
     previews: {
       ouchenStorefront: 'Storefront homepage',
       ouchenCatalog: 'Product catalog and filters',
@@ -78,6 +80,7 @@ export default {
       chatwithme: chatWithMeProject.en,
       optiport: cvProjects.optiport.en,
       transmanage: cvProjects.transmanage.en,
+      'ridge-and-river': ridgeAndRiverProject.en,
       'student-manager': academicProjects['student-manager'].en,
       'doctoral-portal': academicProjects['doctoral-portal'].en,
       'cv-builder': {

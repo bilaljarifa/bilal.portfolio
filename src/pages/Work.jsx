@@ -5,6 +5,7 @@ import ProjectBrief from '../components/ProjectBrief';
 import ProjectGallery from '../components/ProjectGallery';
 import TechnologyStack from '../components/TechnologyStack';
 import { cvProjects } from '../data/cvProjects';
+import { ridgeAndRiverProject } from '../data/ridgeAndRiverProject';
 import studentManagerCover from '../assets/projects/student-manager.jpg';
 import teacherGradebook from '../assets/projects/teacher-gradebook.png';
 import adminReview from '../assets/projects/admin-review.png';
@@ -37,6 +38,12 @@ const projects = [
       { image: ouchenStorefront, caption: 'ouchenStorefront' },
       { image: ouchenCatalog, caption: 'ouchenCatalog' },
     ],
+  },
+  {
+    id: 'ridge-and-river',
+    link: ridgeAndRiverProject.link,
+    demo: ridgeAndRiverProject.demo,
+    stack: ridgeAndRiverProject.stack,
   },
   {
     id: 'chatwithme',
@@ -130,6 +137,7 @@ const Work = ({ copy }) => {
   const selected = projects.find(({ id }) => id === selectedId) ?? projects[0];
   const { title, brief, briefPoints, demoLabel = copy.viewDemo, sourceLabel = copy.viewSource } = copy.projects[selected.id];
   const walkthrough = {
+    'ridge-and-river': copy.ridgeAndRiverWalkthrough,
     optiport: { groups: copy.optiportGallery, heading: copy.optiportHeading, overview: copy.optiportOverview },
     transmanage: copy.transmanageWalkthrough,
   }[selected.id];
