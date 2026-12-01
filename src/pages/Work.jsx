@@ -22,6 +22,8 @@ import chatInterests from '../assets/projects/chatwithme/interests.webp';
 import chatFriendDiscovery from '../assets/projects/chatwithme/friend-discovery.webp';
 import chatFriendRequests from '../assets/projects/chatwithme/friend-requests.webp';
 import chatThemeSettings from '../assets/projects/chatwithme/theme-settings.webp';
+import chatMobileInbox from '../assets/projects/chatwithme/mobile-inbox.webp';
+import chatMobileChat from '../assets/projects/chatwithme/mobile-chat.webp';
 import doctoralPortalCover from '../assets/projects/doctoral-portal.jpg';
 import doctoralProfile from '../assets/projects/doctoral-profile.jpg';
 import doctoralArticles from '../assets/projects/doctoral-articles.jpg';
@@ -60,6 +62,8 @@ const projects = [
       { image: chatFriendDiscovery, caption: 'chatFriendDiscovery' },
       { image: chatFriendRequests, caption: 'chatFriendRequests' },
       { image: chatThemeSettings, caption: 'chatThemeSettings' },
+      { image: chatMobileInbox, caption: 'chatMobileInbox' },
+      { image: chatMobileChat, caption: 'chatMobileChat' },
     ],
   },
   {

@@ -63,6 +63,8 @@ export default {
       chatFriendDiscovery: 'Friend discovery by shared interests',
       chatFriendRequests: 'Incoming and outgoing friend requests',
       chatThemeSettings: 'Theme settings in dark mode',
+      chatMobileInbox: 'Group inbox on mobile',
+      chatMobileChat: 'Group conversation on mobile',
       signIn: 'Demo sign-in',
       gradebook: 'Teacher gradebook',
       review: 'Administrator review',

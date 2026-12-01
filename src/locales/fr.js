@@ -63,6 +63,8 @@ export default {
       chatFriendDiscovery: 'Suggestions selon les centres d’intérêt',
       chatFriendRequests: 'Demandes d’amitié reçues et envoyées',
       chatThemeSettings: 'Paramètres de thème en mode sombre',
+      chatMobileInbox: 'Liste des groupes sur mobile',
+      chatMobileChat: 'Conversation de groupe sur mobile',
       signIn: 'Connexion à la démo',
       gradebook: 'Carnet de notes de l’enseignant',
       review: 'Validation par l’administration',
