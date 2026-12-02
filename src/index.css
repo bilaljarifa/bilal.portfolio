@@ -29,13 +29,13 @@
   
   :root.dark {
     color-scheme: dark;
-    --bg: #111111;
+    --bg: #050505;
     --text: #F0EDE6;
-    --card-bg: #1C1C1C;
-    --border: #2A2A2A;
-    --nav-bg: rgba(17, 17, 17, 0.75);
+    --card-bg: #101010;
+    --border: #252525;
+    --nav-bg: rgba(5, 5, 5, 0.92);
     --muted: #888888;
-    --grid-line: rgba(255, 255, 255, 0.04);
+    --grid-line: rgba(255, 255, 255, 0.022);
   }
   
   * {

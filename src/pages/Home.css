@@ -19,10 +19,6 @@
   .home-tech-copy {
     display: flex;
   }
-
-  .home-tech-window[data-paused="true"] .home-tech-track {
-    animation-play-state: paused;
-  }
 }
 
 @keyframes home-tech-scroll {

@@ -1,6 +1,7 @@
 import { ouchenProject } from '../data/ouchenProject';
 import { academicProjects } from '../data/academicProjects';
 import { chatWithMeProject } from '../data/chatWithMeProject';
+import { noveltyProject } from '../data/noveltyProject';
 import { optiportGallery } from '../data/optiportGallery';
 import { transmanageWalkthrough } from '../data/transmanageGallery';
 import { profileCopy } from '../data/profile';
@@ -28,8 +29,6 @@ export default {
     viewWork: 'View My Work',
     downloadCv: 'Download CV',
     greeting: 'Hi! I Am',
-    pauseTechnologies: 'Pause scrolling technologies',
-    playTechnologies: 'Resume scrolling technologies',
   },
   about: profileCopy.en.about,
   work: {
@@ -55,6 +54,14 @@ export default {
     previews: {
       ouchenStorefront: 'Storefront homepage',
       ouchenCatalog: 'Product catalog and filters',
+      ouchenProduct: 'Fragrance details, scent notes, and bottle sizes',
+      ouchenCart: 'Shopping cart with item quantities and subtotal',
+      ouchenCheckout: 'Demo checkout with delivery options and estimated total',
+      ouchenMobile: 'Fragrance catalog on a phone',
+      noveltyStorefront: 'Personalized bookstore homepage',
+      noveltyCatalog: 'Book catalog filtered by category and sorted by price',
+      noveltyBook: 'Book details and cart controls',
+      noveltyMobile: 'Book catalog on a phone',
       chatDirectMessages: 'Direct conversation',
       chatDarkMode: 'Direct conversation in dark mode',
       chatGroup: 'Group conversation',
@@ -79,6 +86,7 @@ export default {
     },
     projects: {
       'ouchen-store': ouchenProject.en,
+      novelty: noveltyProject.en,
       chatwithme: chatWithMeProject.en,
       optiport: cvProjects.optiport.en,
       transmanage: cvProjects.transmanage.en,

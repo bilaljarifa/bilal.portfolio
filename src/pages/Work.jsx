@@ -6,6 +6,7 @@ import ProjectGallery from '../components/ProjectGallery';
 import TechnologyStack from '../components/TechnologyStack';
 import { chatWithMeProject } from '../data/chatWithMeProject';
 import { cvProjects } from '../data/cvProjects';
+import { noveltyProject } from '../data/noveltyProject';
 import { ridgeAndRiverProject } from '../data/ridgeAndRiverProject';
 import studentManagerCover from '../assets/projects/student-manager.jpg';
 import teacherGradebook from '../assets/projects/teacher-gradebook.png';
@@ -14,6 +15,14 @@ import studentReport from '../assets/projects/student-report.png';
 import cvBuilderCover from '../assets/projects/cv-builder.jpg';
 import ouchenStorefront from '../assets/projects/ouchen/storefront.webp';
 import ouchenCatalog from '../assets/projects/ouchen/catalog.webp';
+import ouchenProduct from '../assets/projects/ouchen/product-detail.webp';
+import ouchenCart from '../assets/projects/ouchen/shopping-cart.webp';
+import ouchenCheckout from '../assets/projects/ouchen/demo-checkout.webp';
+import ouchenMobile from '../assets/projects/ouchen/mobile-catalog.webp';
+import noveltyStorefront from '../assets/projects/novelty/storefront.webp';
+import noveltyCatalog from '../assets/projects/novelty/catalog.webp';
+import noveltyBook from '../assets/projects/novelty/book-detail.webp';
+import noveltyMobile from '../assets/projects/novelty/mobile-catalog.webp';
 import chatDirectMessages from '../assets/projects/chatwithme/direct-messages.webp';
 import chatDarkMode from '../assets/projects/chatwithme/dark-mode.webp';
 import chatGroup from '../assets/projects/chatwithme/group-chat.webp';
@@ -40,6 +49,21 @@ const projects = [
     gallery: [
       { image: ouchenStorefront, caption: 'ouchenStorefront' },
       { image: ouchenCatalog, caption: 'ouchenCatalog' },
+      { image: ouchenProduct, caption: 'ouchenProduct' },
+      { image: ouchenCart, caption: 'ouchenCart' },
+      { image: ouchenCheckout, caption: 'ouchenCheckout' },
+      { image: ouchenMobile, caption: 'ouchenMobile' },
+    ],
+  },
+  {
+    id: 'novelty',
+    link: noveltyProject.source,
+    stack: noveltyProject.stack,
+    gallery: [
+      { image: noveltyStorefront, caption: 'noveltyStorefront' },
+      { image: noveltyCatalog, caption: 'noveltyCatalog' },
+      { image: noveltyBook, caption: 'noveltyBook' },
+      { image: noveltyMobile, caption: 'noveltyMobile' },
     ],
   },
   {

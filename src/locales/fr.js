@@ -1,6 +1,7 @@
 import { ouchenProject } from '../data/ouchenProject';
 import { academicProjects } from '../data/academicProjects';
 import { chatWithMeProject } from '../data/chatWithMeProject';
+import { noveltyProject } from '../data/noveltyProject';
 import { optiportGallery } from '../data/optiportGallery';
 import { transmanageWalkthrough } from '../data/transmanageGallery';
 import { profileCopy } from '../data/profile';
@@ -28,8 +29,6 @@ export default {
     viewWork: 'Voir mes projets',
     downloadCv: 'Télécharger le CV',
     greeting: 'Bonjour, je suis',
-    pauseTechnologies: 'Mettre le défilement des technologies en pause',
-    playTechnologies: 'Reprendre le défilement des technologies',
   },
   about: profileCopy.fr.about,
   work: {
@@ -55,6 +54,14 @@ export default {
     previews: {
       ouchenStorefront: 'Page d’accueil de la boutique',
       ouchenCatalog: 'Catalogue et filtres',
+      ouchenProduct: 'Fiche du parfum, notes olfactives et formats',
+      ouchenCart: 'Panier avec quantités et sous-total',
+      ouchenCheckout: 'Commande de démonstration avec livraison et total estimé',
+      ouchenMobile: 'Catalogue de parfums sur téléphone',
+      noveltyStorefront: 'Page d’accueil personnalisée de la librairie',
+      noveltyCatalog: 'Catalogue filtré par catégorie et trié par prix',
+      noveltyBook: 'Fiche du livre et ajout au panier',
+      noveltyMobile: 'Catalogue sur téléphone',
       chatDirectMessages: 'Conversation privée',
       chatDarkMode: 'Conversation privée en mode sombre',
       chatGroup: 'Conversation de groupe',
@@ -79,6 +86,7 @@ export default {
     },
     projects: {
       'ouchen-store': ouchenProject.fr,
+      novelty: noveltyProject.fr,
       chatwithme: chatWithMeProject.fr,
       optiport: cvProjects.optiport.fr,
       transmanage: cvProjects.transmanage.fr,

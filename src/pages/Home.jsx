@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { Pause, Play } from 'lucide-react';
 import { FaReact, FaNodeJs, FaPython, FaLaravel } from 'react-icons/fa6';
 import { SiFastapi, SiMongodb } from 'react-icons/si';
 import profilePhoto from '../../images/profile.png';
@@ -18,7 +16,6 @@ const technologies = [
 
 const Hero = ({ copy, hire }) => {
   const navigate = useNavigate();
-  const [paused, setPaused] = useState(false);
 
   const badges = technologies.map(({ name, icon: Icon, color }) => (
     <li
@@ -44,25 +41,15 @@ const Hero = ({ copy, hire }) => {
 
         <p className="mt-8 max-w-xl text-base leading-relaxed text-text/80">{copy.description}</p>
 
-        <div className="mt-6 flex max-w-lg items-center gap-2">
-          <div className="home-tech-window min-w-0 flex-1" data-paused={paused}>
-            <div className="home-tech-track">
-              <ul className="home-tech-list flex flex-wrap gap-3 py-1">
-                {badges}
-              </ul>
-              <ul className="home-tech-list home-tech-copy hidden gap-3 py-1" aria-hidden="true">
-                {badges}
-              </ul>
-            </div>
+        <div className="home-tech-window mt-6 max-w-lg">
+          <div className="home-tech-track">
+            <ul className="home-tech-list flex flex-wrap gap-3 py-1">
+              {badges}
+            </ul>
+            <ul className="home-tech-list home-tech-copy hidden gap-3 py-1" aria-hidden="true">
+              {badges}
+            </ul>
           </div>
-          <button
-            type="button"
-            aria-label={paused ? copy.playTechnologies : copy.pauseTechnologies}
-            onClick={() => setPaused((isPaused) => !isPaused)}
-            className="hidden size-8 shrink-0 cursor-pointer items-center justify-center rounded-full border border-border bg-bg text-muted hover:border-orange hover:text-text focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange motion-safe:inline-flex"
-          >
-            {paused ? <Play size={14} aria-hidden="true" /> : <Pause size={14} aria-hidden="true" />}
-          </button>
         </div>
 
         <div className="flex flex-wrap gap-4 mt-10">
