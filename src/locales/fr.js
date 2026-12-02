@@ -93,11 +93,6 @@ export default {
       'ridge-and-river': ridgeAndRiverProject.fr,
       'student-manager': academicProjects['student-manager'].fr,
       'doctoral-portal': academicProjects['doctoral-portal'].fr,
-      'cv-builder': {
-        title: 'CV Builder',
-        description: 'Une application pour créer et modifier des CV, puis les exporter en PDF pour les partager.',
-        brief: 'CV Builder permet de créer, modifier et organiser des CV dans une interface web. Les CV sont stockés dans MySQL et peuvent être exportés en PDF pour être partagés.',
-      },
     },
   },
 };

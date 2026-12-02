@@ -12,7 +12,6 @@ import studentManagerCover from '../assets/projects/student-manager.jpg';
 import teacherGradebook from '../assets/projects/teacher-gradebook.png';
 import adminReview from '../assets/projects/admin-review.png';
 import studentReport from '../assets/projects/student-report.png';
-import cvBuilderCover from '../assets/projects/cv-builder.jpg';
 import ouchenStorefront from '../assets/projects/ouchen/storefront.webp';
 import ouchenCatalog from '../assets/projects/ouchen/catalog.webp';
 import ouchenProduct from '../assets/projects/ouchen/product-detail.webp';
@@ -126,12 +125,6 @@ const projects = [
     id: 'transmanage',
     link: cvProjects.transmanage.link,
     stack: cvProjects.transmanage.stack,
-  },
-  {
-    id: 'cv-builder',
-    cover: cvBuilderCover,
-    link: 'https://github.com/bilaljarifa/cv-builder',
-    stack: ['PHP', 'MySQL'],
   },
 ];
 

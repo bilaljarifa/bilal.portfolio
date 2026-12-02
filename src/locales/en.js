@@ -93,11 +93,6 @@ export default {
       'ridge-and-river': ridgeAndRiverProject.en,
       'student-manager': academicProjects['student-manager'].en,
       'doctoral-portal': academicProjects['doctoral-portal'].en,
-      'cv-builder': {
-        title: 'CV Builder',
-        description: 'A résumé manager for creating and editing CVs, with PDF export for sharing finished documents.',
-        brief: 'CV Builder provides a web interface for creating, editing, and organizing résumé records. It stores the CVs in MySQL and exports finished documents as PDFs for sharing.',
-      },
     },
   },
 };
