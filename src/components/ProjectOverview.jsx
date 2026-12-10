@@ -4,12 +4,12 @@ import { Link } from 'react-router-dom';
 const translations = {
   en: {
     heading: 'Projects at a glance',
-    summary: 'My projects include ETF portfolio analysis, logistics management, and web applications for education and retail. Explore the briefs, technologies, and demos.',
+    summary: 'My projects include a hotel booking and front desk app, ETF portfolio analysis, logistics management, and web applications for education and retail. Explore the briefs, technologies, and demos.',
     link: 'Explore projects',
   },
   fr: {
     heading: 'Mes projets en bref',
-    summary: 'Mes projets couvrent l’analyse de portefeuilles ETF, la gestion logistique et des applications web pour l’enseignement et le commerce. Découvrez les présentations, les technologies et les démos.',
+    summary: 'Mes projets couvrent la réservation et la réception hôtelières, l’analyse de portefeuilles ETF, la logistique, l’enseignement et le commerce. Découvrez les présentations, les technologies et les démos.',
     link: 'Voir les projets',
   },
 };

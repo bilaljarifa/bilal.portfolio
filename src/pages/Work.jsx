@@ -8,6 +8,7 @@ import { chatWithMeProject } from '../data/chatWithMeProject';
 import { cvProjects } from '../data/cvProjects';
 import { noveltyProject } from '../data/noveltyProject';
 import { ridgeAndRiverProject } from '../data/ridgeAndRiverProject';
+import { townHotelProject } from '../data/townHotelProject';
 import studentManagerCover from '../assets/projects/student-manager.jpg';
 import teacherGradebook from '../assets/projects/teacher-gradebook.png';
 import adminReview from '../assets/projects/admin-review.png';
@@ -40,6 +41,7 @@ import doctoralReenrollment from '../assets/projects/doctoral-reenrollment.jpg';
 import doctoralReceipt from '../assets/projects/doctoral-receipt.jpg';
 
 const projects = [
+  townHotelProject,
   {
     id: 'ouchen-store',
     link: 'https://github.com/bilaljarifa/parfume_store',

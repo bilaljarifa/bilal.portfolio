@@ -52,6 +52,13 @@ export default {
     transmanageWalkthrough: transmanageWalkthrough('en'),
     ridgeAndRiverWalkthrough: ridgeAndRiverWalkthrough('en'),
     previews: {
+      hotelBooking: 'Direct booking. A guest compares available room types and nightly prices in Moroccan dirhams for the selected dates.',
+      hotelReception: 'Front desk overview. Reception can check in today’s arrivals and see how many rooms are ready, occupied or awaiting cleaning.',
+      hotelCalendar: 'Reservation calendar. Staff can see which room nights are already booked and select an open night for a new stay.',
+      hotelCurrentGuests: 'Current guests. A deposit appears alongside the in-house guest’s room, stay dates and account.',
+      hotelPastReservations: 'Past reservations. Reception can find a completed stay by guest, room or reference and reopen its invoice.',
+      hotelInvoice: 'Checkout invoice. The room charge and deposit show how much the guest still owes, with a receipt available for the payment.',
+      hotelReports: 'Manager reports. Occupied room nights, invoiced room revenue and booking sources are shown for the selected period.',
       ouchenStorefront: 'Storefront homepage',
       ouchenCatalog: 'Product catalog and filters',
       ouchenProduct: 'Fragrance details, scent notes, and bottle sizes',
@@ -85,6 +92,16 @@ export default {
       doctoralReceipt: 'Re-enrollment receipt',
     },
     projects: {
+      'town-hotel-kenitra': {
+        title: 'Town Hotel Kenitra',
+        description: 'A hotel booking and front desk application for a property in Kenitra, Morocco.',
+        brief: 'I built Town Hotel Kenitra to follow a stay from the guest’s first search to the final invoice. A booking made online appears on the same calendar reception uses at the desk. The screenshots follow sample guests through those workflows.',
+        briefPoints: [
+          ['Room availability', 'The Laravel API rechecks the room and dates when a booking is confirmed. During a stay, reception can move the guest to an available room at the same rate and carry their payments forward.'],
+          ['Housekeeping', 'Checkout sends the room to the cleaning queue. Staff can see the next arrival, assign a cleaner and mark the room ready for reception.'],
+          ['Payments and reporting', 'The guest account brings together room nights, extras and deposits in dirhams. Staff can reconcile the cash drawer at shift end, and managers can review occupancy and invoiced room revenue.'],
+        ],
+      },
       'ouchen-store': ouchenProject.en,
       novelty: noveltyProject.en,
       chatwithme: chatWithMeProject.en,

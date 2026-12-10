@@ -52,6 +52,13 @@ export default {
     transmanageWalkthrough: transmanageWalkthrough('fr'),
     ridgeAndRiverWalkthrough: ridgeAndRiverWalkthrough('fr'),
     previews: {
+      hotelBooking: 'Réservation directe. Le client compare les catégories de chambres disponibles et les tarifs par nuit en dirhams pour ses dates.',
+      hotelReception: 'Tableau de réception. L’équipe peut enregistrer les arrivées du jour et voir combien de chambres sont prêtes, occupées ou en attente de ménage.',
+      hotelCalendar: 'Planning des réservations. La réception repère les nuits déjà réservées et peut sélectionner une nuit libre pour créer un séjour.',
+      hotelCurrentGuests: 'Clients présents. La réception retrouve la chambre du client, les dates du séjour, l’acompte versé et son compte.',
+      hotelPastReservations: 'Historique des séjours. La réception peut retrouver un séjour terminé par nom, chambre ou référence et consulter sa facture.',
+      hotelInvoice: 'Facture de départ. Le prix des nuitées et l’acompte permettent de vérifier le solde à régler et de retrouver le reçu du paiement.',
+      hotelReports: 'Rapports de gestion. La direction consulte les nuitées occupées, le chiffre d’affaires hébergement facturé et les canaux de réservation sur la période choisie.',
       ouchenStorefront: 'Page d’accueil de la boutique',
       ouchenCatalog: 'Catalogue et filtres',
       ouchenProduct: 'Fiche du parfum, notes olfactives et formats',
@@ -85,6 +92,16 @@ export default {
       doctoralReceipt: 'Reçu de réinscription',
     },
     projects: {
+      'town-hotel-kenitra': {
+        title: 'Town Hotel Kenitra',
+        description: 'Une application de réservation et de gestion de la réception pour un hôtel à Kénitra.',
+        brief: 'J’ai conçu Town Hotel Kenitra pour suivre un séjour depuis la recherche d’une chambre jusqu’à la facture de départ. Une réservation en ligne apparaît dans le planning qu’utilise la réception. Les captures illustrent ce parcours avec des clients fictifs.',
+        briefPoints: [
+          ['Disponibilité des chambres', 'L’API Laravel vérifie à nouveau la chambre et les dates à la confirmation. Pendant le séjour, la réception peut déplacer le client dans une chambre libre au même tarif en conservant ses paiements.'],
+          ['Suivi du ménage', 'Au départ du client, la chambre rejoint la liste des chambres à nettoyer. L’équipe voit la prochaine arrivée, attribue la tâche et signale à la réception que la chambre est prête.'],
+          ['Encaissements et rapports', 'Le compte client regroupe les nuitées, les suppléments et les acomptes en dirhams. La réception rapproche les espèces en fin de service et la direction suit l’occupation et le chiffre d’affaires hébergement facturé.'],
+        ],
+      },
       'ouchen-store': ouchenProject.fr,
       novelty: noveltyProject.fr,
       chatwithme: chatWithMeProject.fr,
