@@ -69,7 +69,7 @@ function App() {
               element={(
                 <>
                   <Home copy={copy.home} hire={copy.nav.hire} />
-                  <ProjectOverview language={language} />
+                  <ProjectOverview language={language} projects={copy.work.projects} />
                   <HomeAbout copy={copy.about} />
                 </>
               )}
