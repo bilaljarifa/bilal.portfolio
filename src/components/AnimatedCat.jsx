@@ -1,124 +1,48 @@
-import React from 'react';
+import './AnimatedCat.css';
 
-const AnimatedCat = () => {
+export default function AnimatedCat() {
   return (
-    <div className="w-[100px] h-[118px] md:w-[110px] md:h-[130px]">
-      <style>{`
-        @keyframes catTailSway {
-          0%   { transform: rotate(-8deg);  }
-          50%  { transform: rotate(18deg); }
-          100% { transform: rotate(-8deg);  }
-        }
-        @keyframes catEyeBlink {
-          0%, 88%, 94%, 100% { transform: scaleY(1); }
-          91%               { transform: scaleY(0.05); }
-        }
-        .cat-tail {
-          animation: catTailSway 3.2s ease-in-out infinite;
-          transform-box: fill-box;
-          transform-origin: 50% 5%;
-        }
-        .cat-eyes {
-          animation: catEyeBlink 5s ease-in-out infinite;
-          transform-box: fill-box;
-          transform-origin: center center;
-        }
-      `}</style>
+    <svg className="footer-cat" viewBox="0 0 148 148" aria-hidden="true" focusable="false">
+      <ellipse cx="76" cy="143" rx="51" ry="3" fill="currentColor" opacity=".15" />
 
-      <svg
-        viewBox="0 0 200 235"
-        preserveAspectRatio="xMidYMax meet"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        className="w-full h-full overflow-visible"
-      >
-        {/* ── TAIL (behind body) ── */}
-        <g className="cat-tail">
-          <path
-            d="M 135 195 C 168 188, 190 160, 182 128 C 175 100, 155 95, 148 112"
-            stroke="#000000"
-            strokeWidth="18"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            fill="none"
-          />
-          {/* tail tip — slightly lighter */}
-          <circle cx="148" cy="113" r="10" fill="#111111" />
+      <g className="footer-cat__tail" fill="none" strokeLinecap="round">
+        <path d="M89 133 C122 139 137 120 134 102 C132 90 122 85 125 74 Q127 67 133 69"
+          stroke="var(--cat-edge)" strokeWidth="13" />
+        <path d="M89 133 C122 139 137 120 134 102 C132 90 122 85 125 74 Q127 67 133 69"
+          stroke="#353540" strokeWidth="10" />
+        <path d="M125 74 Q127 67 133 69" stroke="#efdfc7" strokeWidth="10" />
+      </g>
+
+      <path d="M45 80 Q36 92 39 107 C27 113 23 125 27 135 Q29 142 39 142 H94
+        Q110 142 108 127 Q107 114 96 104 Q96 88 84 77 Z"
+        fill="#353540" stroke="var(--cat-edge)" strokeWidth="1.8" strokeLinejoin="round" />
+      <path d="M44 92 Q49 107 59 112 L62 106 L68 114 Q80 106 84 92 Q66 100 44 92Z" fill="#edddc6" />
+      <g fill="none" stroke="#22232d" strokeWidth="2.4" strokeLinecap="round">
+        <path d="M38 116 Q47 114 48 129 M53 115 L54 136 M73 116 L72 136 M88 118 Q83 124 85 134" />
+      </g>
+      <path d="M45 137 Q48 130 55 132 Q63 132 63 141 Q57 144 45 142Z M68 139 Q68 131 77 132 Q85 132 86 141 Q78 144 68 142Z" fill="#f2e4d1" />
+      <path d="M51 141 L52 138 M74 141 L75 138" stroke="#b9a58f" strokeWidth="1.5" strokeLinecap="round" />
+
+      <g className="footer-cat__head" strokeLinejoin="round">
+        <path d="M35 48 Q35 32 31 15 Q30 10 35 12 Q47 17 57 29 Q69 25 79 29
+          Q89 20 99 15 Q104 13 103 19 L99 47 Q107 59 103 71 L107 72 L101 78
+          Q93 91 71 93 Q48 94 34 81 L26 76 L31 74 Q24 61 35 48Z"
+          fill="#34343f" stroke="var(--cat-edge)" strokeWidth="2" />
+        <path d="M38 22 Q46 27 50 33 L39 39Z M86 33 Q91 26 97 24 L94 39Z" fill="#cb958e" />
+        <path d="M39 48 Q46 36 58 35 M66 32 L63 39 M72 32 L70 37" fill="none" stroke="#50505b" strokeWidth="2.2" strokeLinecap="round" />
+        <g className="footer-cat__eyes">
+          <path d="M39 56 Q45 47 55 52 Q60 56 55 62 Q46 67 39 56Z M71 55 Q79 46 88 51 Q94 55 88 61 Q80 66 71 55Z" fill="#e5bc66" />
+          <g fill="#252330"><ellipse cx="47.5" cy="56.5" rx="3.3" ry="5.7" /><ellipse cx="80" cy="55.5" rx="3.3" ry="5.7" /></g>
+          <g fill="#fff7db"><circle cx="46.1" cy="54.2" r="1.5" /><circle cx="78.7" cy="53.2" r="1.5" /></g>
         </g>
-
-        {/* ── BODY + HEAD GROUP ── */}
-        <g>
-
-          {/* Body */}
-          <ellipse cx="105" cy="185" rx="52" ry="48" fill="#000000" />
-
-          {/* Front paws */}
-          <ellipse cx="80"  cy="226" rx="16" ry="9" fill="#000000" />
-          <ellipse cx="130" cy="226" rx="16" ry="9" fill="#000000" />
-          {/* paw toe lines */}
-          <line x1="74"  y1="229" x2="74"  y2="233" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-          <line x1="80"  y1="230" x2="80"  y2="234" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-          <line x1="86"  y1="229" x2="86"  y2="233" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-          <line x1="124" y1="229" x2="124" y2="233" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-          <line x1="130" y1="230" x2="130" y2="234" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-          <line x1="136" y1="229" x2="136" y2="233" stroke="#111111" strokeWidth="2" strokeLinecap="round" />
-
-          {/* Neck */}
-          <ellipse cx="105" cy="143" rx="32" ry="18" fill="#000000" />
-
-          {/* Head */}
-          <ellipse cx="105" cy="112" rx="44" ry="42" fill="#000000" />
-
-          {/* Left Ear (outer) */}
-          <polygon points="68,90 58,52 90,76" fill="#000000" />
-          {/* Left Ear (inner) */}
-          <polygon points="70,86 63,58 86,76" fill="#111111" />
-
-          {/* Right Ear (outer) */}
-          <polygon points="142,90 152,52 120,76" fill="#000000" />
-          {/* Right Ear (inner) */}
-          <polygon points="140,86 147,58 124,76" fill="#111111" />
-
-          {/* ── FACE ── */}
-
-          {/* Eyes — blink wrapper */}
-          <g className="cat-eyes">
-            {/* Left eye white glow */}
-            <ellipse cx="88" cy="110" rx="9"  ry="10" fill="#e8d44d" />
-            {/* Left pupil (vertical slit) */}
-            <ellipse cx="88" cy="110" rx="3.5" ry="8" fill="#000000" />
-            {/* Left eye shine */}
-            <circle  cx="91" cy="106" r="2" fill="white" opacity="0.8" />
-
-            {/* Right eye */}
-            <ellipse cx="122" cy="110" rx="9"  ry="10" fill="#e8d44d" />
-            <ellipse cx="122" cy="110" rx="3.5" ry="8" fill="#000000" />
-            <circle  cx="125" cy="106" r="2" fill="white" opacity="0.8" />
-          </g>
-
-          {/* Nose */}
-          <path d="M 101 124 L 109 124 L 105 129 Z" fill="#e879b0" />
-
-          {/* Mouth */}
-          <path d="M 105 129 C 100 134, 94 133, 92 131" stroke="#e879b0" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-          <path d="M 105 129 C 110 134, 116 133, 118 131" stroke="#e879b0" strokeWidth="1.5" strokeLinecap="round" fill="none" />
-
-          {/* Whiskers left */}
-          <line x1="90" y1="122" x2="54" y2="118" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-          <line x1="90" y1="126" x2="54" y2="126" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-          <line x1="90" y1="130" x2="56" y2="134" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-
-          {/* Whiskers right */}
-          <line x1="120" y1="122" x2="156" y2="118" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-          <line x1="120" y1="126" x2="156" y2="126" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-          <line x1="120" y1="130" x2="154" y2="134" stroke="#353540" strokeWidth="1.2" strokeLinecap="round" opacity="0.7" />
-
-          {/* Belly highlight */}
-          <ellipse cx="105" cy="185" rx="24" ry="28" fill="#111111" opacity="0.5" />
-        </g>
-      </svg>
-    </div>
+        <path d="M60 64 Q63 60 65 64 Q67 69 75 69 Q83 71 78 76 Q72 83 64 79 Q56 83 48 77 Q42 71 50 69 Q58 69 60 64Z" fill="#e9d9c5" />
+        <path d="M59 67 Q63 65 67 67 Q66 70 63 71 Q60 70 59 67Z" fill="#a96864" />
+        <path d="M63 71 L63 73 Q60 76 57 74 M63 73 Q66 76 69 73" fill="none" stroke="#5c4847" strokeWidth="1.4" strokeLinecap="round" />
+        <path d="M47 69 Q32 64 19 65 M46 73 Q32 72 22 76 M81 67 Q98 61 111 62 M82 71 Q99 68 112 71"
+          fill="none" stroke="var(--cat-whisker)" strokeWidth="1.6" strokeLinecap="round" />
+        <path d="M43 84 Q64 94 88 82 L84 90 Q73 94 60 103 L50 92 Q45 90 43 84Z" fill="#ee713f" />
+        <path d="M47 88 Q62 95 78 89" fill="none" stroke="#a34b30" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    </svg>
   );
-};
-
-export default AnimatedCat;
+}

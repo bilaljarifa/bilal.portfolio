@@ -1,0 +1,45 @@
+.footer-cat {
+  --cat-edge: #292832;
+  --cat-whisker: #79737b;
+  display: block;
+  width: clamp(6.25rem, 11vw, 7.75rem);
+  height: auto;
+}
+
+.dark .footer-cat {
+  --cat-edge: #777583;
+  --cat-whisker: #a7a0ac;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .footer-cat__tail {
+    transform-origin: 89px 133px;
+    animation: footer-cat-sway 4.8s ease-in-out infinite;
+  }
+
+  .footer-cat__head {
+    transform-origin: 66px 89px;
+    animation: footer-cat-tilt 8s ease-in-out infinite;
+  }
+
+  .footer-cat__eyes {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: footer-cat-blink 6.4s ease-in-out infinite;
+  }
+}
+
+@keyframes footer-cat-sway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+
+@keyframes footer-cat-tilt {
+  0%, 38%, 75%, 100% { transform: rotate(0); }
+  50%, 60% { transform: rotate(-4deg); }
+}
+
+@keyframes footer-cat-blink {
+  0%, 74%, 78%, 100% { transform: scaleY(1); }
+  76% { transform: scaleY(.07); }
+}
