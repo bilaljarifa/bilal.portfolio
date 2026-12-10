@@ -1,8 +1,30 @@
+import { useLayoutEffect, useRef } from 'react';
+import { gsap } from 'gsap';
 import './AnimatedCat.css';
 
 export default function AnimatedCat() {
+  const cat = useRef(null);
+
+  useLayoutEffect(() => {
+    const motion = gsap.matchMedia();
+    motion.add('(prefers-reduced-motion: no-preference)', () => {
+      const idle = gsap.timeline({ paused: true, repeat: -1, defaults: { ease: 'sine.inOut' } });
+      idle.fromTo('.footer-cat__tail', { rotation: -5, svgOrigin: '89 133' },
+        { rotation: 5, duration: 1.6, repeat: 5, yoyo: true }, 0)
+        .to('.footer-cat__head', { rotation: -5, svgOrigin: '66 89', duration: 0.7 }, 3)
+        .to('.footer-cat__head', { rotation: 0, duration: 1 }, 4.5)
+        .to('.footer-cat__eyes', { scaleY: 0.08, transformOrigin: '50% 50%', duration: 0.09, repeat: 1, yoyo: true }, 2.4)
+        .to('.footer-cat__eyes', { scaleY: 0.08, duration: 0.1, repeat: 1, yoyo: true }, 7.2);
+
+      const observer = new IntersectionObserver(([entry]) => idle.paused(!entry.isIntersecting));
+      observer.observe(cat.current);
+      return () => observer.disconnect();
+    }, cat);
+    return () => motion.revert();
+  }, []);
+
   return (
-    <svg className="footer-cat" viewBox="0 0 148 148" aria-hidden="true" focusable="false">
+    <svg ref={cat} className="footer-cat" viewBox="0 0 148 148" aria-hidden="true" focusable="false">
       <ellipse cx="76" cy="143" rx="51" ry="3" fill="currentColor" opacity=".15" />
 
       <g className="footer-cat__tail" fill="none" strokeLinecap="round">
