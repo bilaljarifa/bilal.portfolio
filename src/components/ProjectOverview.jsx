@@ -1,6 +1,4 @@
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
-import { useLayoutEffect, useRef } from 'react';
-import { gsap } from 'gsap';
 import { Link } from 'react-router-dom';
 import hotelDesk from '../assets/projects/town-hotel/reception.jpg';
 import ouchenStorefront from '../assets/projects/ouchen/storefront.webp';
@@ -26,25 +24,6 @@ const featured = [
 
 export default function ProjectOverview({ language, projects }) {
   const french = language === 'fr';
-  const list = useRef(null);
-
-  useLayoutEffect(() => {
-    const motion = gsap.matchMedia();
-    motion.add('(prefers-reduced-motion: no-preference)', context => {
-      context.add('reveal', cards => {
-        gsap.from(cards, { y: 18, opacity: 0.65, duration: 0.6, stagger: 0.08,
-          ease: 'power2.out', clearProps: 'transform,opacity' });
-      });
-      const observer = new IntersectionObserver(entries => {
-        const entering = entries.filter(entry => entry.isIntersecting).map(entry => entry.target);
-        if (entering.length) context.reveal(entering);
-        entering.forEach(card => observer.unobserve(card));
-      });
-      Array.from(list.current.children).forEach(card => observer.observe(card));
-      return () => observer.disconnect();
-    });
-    return () => motion.revert();
-  }, []);
   return (
     <section id="projects" aria-labelledby="projects-overview-heading" className="mx-auto max-w-7xl scroll-mt-28 px-6 pb-14 pt-4 md:px-12">
       <header className="mb-5 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-2 border-t border-border pt-7">
@@ -55,11 +34,11 @@ export default function ProjectOverview({ language, projects }) {
           {french ? 'Tous les projets' : 'All projects'} <ArrowRight size={16} aria-hidden="true" />
         </Link>
       </header>
-      <ul ref={list} className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {featured.map(project => (
-          <li key={project.id}>
+          <li key={project.id} data-reveal>
             <Link to={'/work?project=' + project.id}
-              className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-cardBg transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">
+              className="project-card group flex h-full flex-col overflow-hidden rounded-2xl border border-border bg-cardBg transition-shadow hover:shadow-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-orange">
               <div className={'relative aspect-[16/9] overflow-hidden border-b border-black/10 ' + project.background}>
                 <img src={project.image} alt="" loading="lazy" decoding="async"
                   className="absolute left-[6%] top-[11%] w-[88%] origin-top rounded-t-md shadow-[0_8px_24px_#16203033] ring-1 ring-black/10 motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:-translate-y-1" />

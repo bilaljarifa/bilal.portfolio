@@ -8,4 +8,11 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
+  build: {
+    rolldownOptions: {
+      output: {
+        codeSplitting: { groups: [{ name: 'gsap', test: /node_modules[\\/]gsap[\\/]/ }] },
+      },
+    },
+  },
 })

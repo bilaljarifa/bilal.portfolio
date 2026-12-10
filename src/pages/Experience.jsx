@@ -7,7 +7,7 @@ function TimelineSection({ heading, items, language, stackLabel }) {
       <h2 className="mb-4 font-space text-2xl font-bold">{heading}</h2>
       <div className="grid gap-4">
         {items.map((item) => (
-          <article key={item.id} className="rounded-2xl border border-border bg-cardBg p-5 sm:p-7">
+          <article key={item.id} data-reveal className="rounded-2xl border border-border bg-cardBg p-5 sm:p-7">
             <div className="flex flex-wrap items-start justify-between gap-x-5 gap-y-2">
               <div>
                 <h3 className="font-space text-xl font-bold">{item.title[language]}</h3>

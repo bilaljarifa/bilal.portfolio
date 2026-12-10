@@ -212,7 +212,7 @@ async function loadSkills() {
     `).join('');
     // re-observe new elements
     grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  } catch(e) { console.warn('skills.json not found, showing defaults'); }
+  } catch { console.warn('skills.json not found, showing defaults'); }
 }
 
 // ── Load Projects ─────────────────────────────────────────────────────────────
@@ -244,7 +244,7 @@ async function loadProjects() {
       </div>
     `).join('');
     grid.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
-  } catch(e) { console.warn('projects.json not found'); }
+  } catch { console.warn('projects.json not found'); }
 }
 
 // ── Contact Form ──────────────────────────────────────────────────────────────

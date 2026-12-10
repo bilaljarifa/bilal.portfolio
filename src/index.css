@@ -62,3 +62,25 @@
     background-attachment: fixed;
   }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-actions > a, .project-card, .project-card span[aria-hidden] svg {
+    transition: transform 220ms cubic-bezier(.22,1,.36,1), box-shadow 220ms, background-color 180ms, border-color 180ms, color 180ms;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .hero-actions > a:hover { transform: translateY(-2px); }
+    .project-card:hover { transform: translateY(-3px); }
+    .project-card:hover span[aria-hidden] svg { transform: translate(2px,-2px); }
+  }
+  .hero-actions > a:active, .project-card:active { transform: scale(.985); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0s !important;
+    scroll-behavior: auto !important;
+  }
+}

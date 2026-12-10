@@ -1,6 +1,6 @@
 export default function ProjectBrief({ heading, summary, points, className }) {
   return (
-    <section className={className} aria-labelledby="project-brief-heading">
+    <section data-reveal className={className} aria-labelledby="project-brief-heading">
       <h2 id="project-brief-heading" className="font-space text-lg font-bold">{heading}</h2>
       <p className="mt-2 max-w-3xl text-base leading-relaxed text-text/80 sm:text-lg">{summary}</p>
       {points && (

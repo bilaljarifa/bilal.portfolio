@@ -14,7 +14,7 @@ export default function About({ language = 'en' }) {
           {about.experienceLink}
         </Link>
       </div>
-      <section className="mt-10 max-w-3xl" aria-labelledby="spoken-languages">
+      <section data-reveal className="mt-10 max-w-3xl" aria-labelledby="spoken-languages">
         <h2 id="spoken-languages" className="mb-4 font-space text-2xl font-bold">{about.languages}</h2>
         <dl className="grid gap-3 sm:grid-cols-3">
           {languages.map((name, index) => (

@@ -1,4 +1,6 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { useLayoutEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
+import { gsap, ScrollTrigger } from '../motion/scroll';
 import { FaReact, FaNodeJs, FaPython, FaLaravel } from 'react-icons/fa6';
 import { SiFastapi, SiMongodb } from 'react-icons/si';
 import profilePhoto from '../../images/profile.png';
@@ -15,7 +17,33 @@ const technologies = [
 ];
 
 const Hero = ({ copy, hire }) => {
-  const navigate = useNavigate();
+  const hero = useRef(null);
+
+  useLayoutEffect(() => {
+    const media = gsap.matchMedia();
+    media.add('(prefers-reduced-motion: no-preference)', () => {
+      const track = hero.current.querySelector('.home-tech-track');
+      const visibility = ScrollTrigger.create({ trigger: track, start: 'top bottom', end: 'bottom top',
+        onToggle: trigger => { track.style.animationPlayState = trigger.isActive ? 'running' : 'paused'; },
+      });
+      track.style.animationPlayState = visibility.isActive ? 'running' : 'paused';
+      const intro = gsap.timeline({ defaults: { ease: 'power3.out' } });
+      intro.from('.hero-line', { yPercent: 82, duration: 0.68, stagger: 0.095, clearProps: 'transform' })
+        .from('.hero-byline, .hero-description, .hero-actions', {
+          opacity: 0.64, y: 7, duration: 0.45, stagger: 0.065, clearProps: 'opacity,transform',
+        }, 0)
+        .from('.hero-frame', { rotation: -16, opacity: 0.25, duration: 1.15, clearProps: 'opacity,transform' }, 0);
+      return () => track.style.removeProperty('animation-play-state');
+    }, hero);
+    media.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      const depth = gsap.timeline({ defaults: { ease: 'none' }, scrollTrigger: {
+        trigger: hero.current, start: 'top top', end: 'bottom top', scrub: 0.4,
+      } });
+      depth.to('.hero-portrait-inner', { y: 14 }, 0)
+        .to('.hero-hatching', { y: -12, x: -5 }, 0);
+    }, hero);
+    return () => media.revert();
+  }, []);
 
   const badges = technologies.map(({ name, icon: Icon, color }) => (
     <li
@@ -28,18 +56,16 @@ const Hero = ({ copy, hire }) => {
   ));
 
   return (
-    <section className="mx-auto grid max-w-7xl items-center gap-10 px-6 pt-32 pb-12 md:px-12 md:pt-36 lg:grid-cols-[1fr_340px]">
-      <div className="min-w-0">
-        <h1 className="flex flex-col leading-none font-space text-[clamp(2.25rem,7.2vw,7.2rem)] font-bold tracking-tight">
-          <span className="text-orange">
-            {copy.headline[0]}
-          </span>{' '}
-          <span className="text-text -mt-1 sm:-mt-2">
-            {copy.headline[1]}
-          </span>
+    <section ref={hero} className="portfolio-hero mx-auto max-w-7xl px-6 md:px-12">
+      <p className="hero-byline"><span>{copy.greeting}</span> <strong>Bilal Jarifa.</strong></p>
+      <div className="hero-copy min-w-0">
+        <h1 className="hero-headline font-space font-bold" aria-label={copy.headline.join(' ')}>
+          {copy.headline.map((line, index) => <span key={index} className="hero-mask" aria-hidden="true">
+            <span className={'hero-line' + (index === 0 ? ' text-orange' : '')}>{line}</span>
+          </span>)}
         </h1>
 
-        <p className="mt-8 max-w-xl text-base leading-relaxed text-text/80">{copy.description}</p>
+        <p className="hero-description mt-6 max-w-xl text-base leading-relaxed text-text/80">{copy.description}</p>
 
         <div className="home-tech-window mt-6 max-w-lg">
           <div className="home-tech-track">
@@ -52,34 +78,28 @@ const Hero = ({ copy, hire }) => {
           </div>
         </div>
 
-        <div className="flex flex-wrap gap-4 mt-10">
+        <div className="hero-actions flex flex-wrap gap-3 mt-7">
           <Link
             to="/work"
             className="px-7 py-3 rounded-full bg-orange text-white font-semibold text-sm hover:bg-orange/90 transition-colors"
           >
-            {copy.viewWork} ↗
+            {copy.viewWork} <span aria-hidden="true">↗</span>
           </Link>
-          <button
-            onClick={() => navigate('/contact')}
+          <Link
+            to="/contact"
             className="px-7 py-3 rounded-full border-[1.5px] border-border text-sm font-semibold text-text hover:bg-text hover:text-bg transition-colors"
           >
             {hire}
-          </button>
+          </Link>
           <ResumeLink label={copy.downloadCv} />
         </div>
       </div>
 
-      <div className="flex flex-col items-center justify-center text-center gap-6 md:mt-0 mt-8">
-        <div className="w-[180px] h-[180px] md:w-[220px] md:h-[220px] rounded-full border-[2.5px] border-orange overflow-hidden shadow-lg hover:scale-105 transition-transform duration-300 ease-out bg-card-bg">
-          <img
-            src={profilePhoto}
-            alt="Bilal Jarifa"
-            className="w-full h-full object-cover"
-          />
-        </div>
-        <div>
-          <p className="text-sm text-muted">{copy.greeting}</p>
-          <h3 className="text-3xl font-bold text-orange mt-1">Bilal Jarifa.</h3>
+      <div className="hero-portrait">
+        <span className="hero-hatching" aria-hidden="true" />
+        <div className="hero-frame" aria-hidden="true" />
+        <div className="hero-photo">
+          <img className="hero-portrait-inner" src={profilePhoto} alt="Bilal Jarifa" width="690" height="690" />
         </div>
       </div>
     </section>

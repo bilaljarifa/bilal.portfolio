@@ -54,8 +54,8 @@ const Navbar = ({ copy, language, onLanguageChange, darkMode, toggleDarkMode }) 
                     {copy[link.id]}
                     <sup className="text-[10px] text-muted ml-1">{link.num}</sup>
                     <span
-                      className={`absolute bottom-0 left-0 h-[2px] bg-orange transition-all duration-300 ${
-                        isActive ? 'w-full' : 'w-0 group-hover:w-full'
+                      className={`absolute inset-x-0 bottom-0 h-[2px] origin-left bg-orange transition-transform duration-200 ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100 group-focus-visible:scale-x-100'
                       }`}
                     />
                   </>

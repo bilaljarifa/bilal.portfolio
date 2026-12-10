@@ -1,13 +1,13 @@
-import { useState, useEffect } from 'react';
+import { lazy, Suspense, useState, useEffect } from 'react';
 import { BrowserRouter, Navigate, Routes, Route } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
+import PageTransition from './components/PageTransition';
 import HomeAbout from './components/HomeAbout';
 import ProjectOverview from './components/ProjectOverview';
 import Home from './pages/Home';
 import About from './pages/About';
-import Skills from './pages/Skills';
 import Work from './pages/Work';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
@@ -15,6 +15,7 @@ import en from './locales/en';
 import fr from './locales/fr';
 
 const translations = { en, fr };
+const Skills = lazy(() => import('./pages/Skills'));
 const languageKey = 'portfolio-language';
 
 function getSavedLanguage() {
@@ -63,6 +64,7 @@ function App() {
           toggleDarkMode={toggleDarkMode}
         />
         <main className="flex-1">
+          <PageTransition language={language}>
           <Routes>
             <Route
               path="/"
@@ -75,7 +77,11 @@ function App() {
               )}
             />
             <Route path="/about" element={<About language={language} />} />
-            <Route path="/skills" element={<Skills language={language} />} />
+            <Route path="/skills" element={
+              <Suspense fallback={<div className="mx-auto min-h-screen max-w-7xl px-6 pt-32" role="status">{copy.nav.skills}</div>}>
+                <Skills language={language} />
+              </Suspense>
+            } />
             <Route path="/work" element={<Work copy={copy.work} />} />
             <Route path="/experience" element={<Experience language={language} />} />
             <Route
@@ -84,6 +90,7 @@ function App() {
             />
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
+          </PageTransition>
         </main>
         <Footer language={language} />
       </div>
